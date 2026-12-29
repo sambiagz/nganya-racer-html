@@ -105,7 +105,7 @@ export class PeerHostNetwork implements NetworkAdapter {
   }
 
   private async openPeer(id: string): Promise<void> {
-    const peer = new Peer(id, createPeerOptions());
+    const peer = new Peer(id, await createPeerOptions());
     this.peer = peer;
     await waitForOpen(
       (resolve, reject) => {

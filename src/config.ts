@@ -179,7 +179,8 @@ export const CONFIG = {
   },
 
   network: {
-    connectTimeoutMs: 12000,
+    connectTimeoutMs: 20000,
+    turnFetchTimeoutMs: 4000,
     hostIdRetries: 6,
     minPlayersToStart: 2,
     positionChannelLabel: "nganya-pos",
@@ -192,7 +193,19 @@ export const CONFIG = {
       key: "peerjs",
       debug: 0,
     },
-    iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      {
+        urls: [
+          "turn:turn.evan-brass.net",
+          "turn:turn.evan-brass.net?transport=tcp",
+          "turns:turn.evan-brass.net:443?transport=tcp",
+        ],
+        username: "user",
+        credential: "password",
+      },
+    ],
+    turnCredentialsUrl: "https://turn.elixir-webrtc.org/?service=turn&username=nganya",
   },
 
   players: [

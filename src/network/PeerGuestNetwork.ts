@@ -39,7 +39,7 @@ export class PeerGuestNetwork implements NetworkAdapter {
   }
 
   async connect(): Promise<void> {
-    const peer = new Peer(guestPeerId(), createPeerOptions());
+    const peer = new Peer(guestPeerId(), await createPeerOptions());
     this.peer = peer;
     await waitForOpen(
       (resolve, reject) => {

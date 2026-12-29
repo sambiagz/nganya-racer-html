@@ -67,7 +67,7 @@ The live site is `https://sambiagz.github.io/nganya-racer-html/`. Pages can publ
 
 The workflow rebuilds those compiled files on every push to `main`. Use HTTPS in production so WebRTC can connect.
 
-PeerJS signaling and ICE servers live in `src/config.ts`. There is no custom game server. The free PeerJS cloud is used for signaling only.
+PeerJS signaling and ICE servers live in `src/config.ts`. There is no custom game server. The free PeerJS cloud is used for signaling only. Cross-network joins also use TURN relays: a static server from config, plus short-lived credentials fetched from `turnCredentialsUrl` when a room is hosted or joined.
 
 ## Current phase
 
