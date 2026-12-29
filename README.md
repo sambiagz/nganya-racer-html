@@ -56,6 +56,18 @@ npm run preview
 
 `npm run build` writes a static site to `dist/`. Host that folder on any static host (GitHub Pages, Netlify, Cloudflare Pages, nginx). Use HTTPS in production so WebRTC can connect.
 
+**GitHub Pages**
+
+This repo is a Vite app, so Pages must publish the built `dist/` folder, not the source `index.html`. If Pages serves the source file, the browser requests `/src/main.ts` and gets a 404.
+
+1. Push `main`.
+2. In the GitHub repo, open **Settings → Pages**.
+3. Set **Source** to **GitHub Actions**.
+4. Wait for the **Deploy to GitHub Pages** workflow to finish.
+5. Open `https://sambiagz.github.io/nganya-racer-html/`.
+
+The workflow builds the game and deploys `dist/` on every push to `main`.
+
 PeerJS signaling and ICE servers live in `src/config.ts`. There is no custom game server. The free PeerJS cloud is used for signaling only.
 
 ## Current phase
