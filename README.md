@@ -58,15 +58,14 @@ npm run preview
 
 **GitHub Pages**
 
-This repo is a Vite app, so Pages must publish the built `dist/` folder, not the source `index.html`. If Pages serves the source file, the browser requests `/src/main.ts` and gets a 404.
+The live site is `https://sambiagz.github.io/nganya-racer-html/`. Pages can publish `main` from `/ (root)`. The committed `index.html` loads `./assets/game.js` and `./assets/game.css`, which are the compiled game files.
 
-1. Push `main`.
-2. In the GitHub repo, open **Settings → Pages**.
-3. Set **Source** to **GitHub Actions**.
-4. Wait for the **Deploy to GitHub Pages** workflow to finish.
-5. Open `https://sambiagz.github.io/nganya-racer-html/`.
+1. After gameplay changes, run `npm run build:pages` so `assets/` stays current.
+2. Push `main`.
+3. Wait for **Deploy to GitHub Pages** and **pages-build-deployment** to finish.
+4. Open `https://sambiagz.github.io/nganya-racer-html/`.
 
-The workflow builds the game and deploys `dist/` on every push to `main`.
+The workflow rebuilds those compiled files on every push to `main`. Use HTTPS in production so WebRTC can connect.
 
 PeerJS signaling and ICE servers live in `src/config.ts`. There is no custom game server. The free PeerJS cloud is used for signaling only.
 

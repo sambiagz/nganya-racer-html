@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,7 +25,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build:pages
+      - name: Commit compiled Pages assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game.js assets/game.css favicon.svg
+          if git diff --cached --quiet; then
+            echo "Pages assets already current"
+          else
+            git commit -m "Update compiled GitHub Pages assets"
+            git push
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
