@@ -40,6 +40,7 @@ export class Game {
   private lastLap = 1;
   private finishSoundPlayed = false;
   private pageHidden = false;
+  private stableLayout: { width: number; height: number; portrait: boolean } | null = null;
 
   constructor(options: {
     canvas: HTMLCanvasElement;
@@ -65,8 +66,10 @@ export class Game {
     this.view.mount(this.canvas);
     this.resize();
     window.addEventListener("resize", this.resize);
-    window.addEventListener("orientationchange", this.resize);
+    window.addEventListener("orientationchange", this.onOrientation);
     window.visualViewport?.addEventListener("resize", this.resize);
+    document.addEventListener("focusin", this.onFocusChange);
+    document.addEventListener("focusout", this.onFocusChange);
     document.addEventListener("visibilitychange", this.onVisibility);
     this.hud.setMuted(this.audio.isMuted());
     this.hud.onMute(() => {
@@ -125,8 +128,10 @@ export class Game {
     this.running = false;
     cancelAnimationFrame(this.raf);
     window.removeEventListener("resize", this.resize);
-    window.removeEventListener("orientationchange", this.resize);
+    window.removeEventListener("orientationchange", this.onOrientation);
     window.visualViewport?.removeEventListener("resize", this.resize);
+    document.removeEventListener("focusin", this.onFocusChange);
+    document.removeEventListener("focusout", this.onFocusChange);
     document.removeEventListener("visibilitychange", this.onVisibility);
     this.input.dispose();
     this.network.disconnect();
@@ -613,11 +618,51 @@ export class Game {
     this.pageHidden = document.hidden;
   };
 
+  private onOrientation = (): void => {
+    this.stableLayout = null;
+    this.resize();
+  };
+
+  private onFocusChange = (): void => {
+    window.setTimeout(() => this.resize(), 0);
+  };
+
+  private keyboardOpen(): boolean {
+    const active = document.activeElement;
+    return active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement;
+  }
+
+  private currentLayout(): { width: number; height: number; portrait: boolean } {
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      portrait: window.matchMedia("(orientation: portrait)").matches,
+    };
+  }
+
+  private viewportCollapsed(
+    current: { width: number; height: number },
+    stable: { width: number; height: number },
+  ): boolean {
+    return current.width === stable.width && current.height < stable.height - 80;
+  }
+
   private resize = (): void => {
-    const portrait = window.innerHeight > window.innerWidth;
+    const current = this.currentLayout();
+    const stable = this.stableLayout;
+    const keepStable =
+      !!stable && (this.keyboardOpen() || this.viewportCollapsed(current, stable));
+    if (!keepStable) this.stableLayout = current;
+    const layout = this.stableLayout ?? current;
+    const portrait = layout.portrait;
+    const app = this.canvas.parentElement;
     document.documentElement.classList.toggle("force-landscape", portrait);
-    const width = this.canvas.clientWidth || (portrait ? window.innerHeight : window.innerWidth);
-    const height = this.canvas.clientHeight || (portrait ? window.innerWidth : window.innerHeight);
+    if (app) {
+      app.style.width = `${portrait ? layout.height : layout.width}px`;
+      app.style.height = `${portrait ? layout.width : layout.height}px`;
+    }
+    const width = this.canvas.clientWidth || (portrait ? layout.height : layout.width);
+    const height = this.canvas.clientHeight || (portrait ? layout.width : layout.height);
     document.documentElement.classList.toggle("short-stage", height <= 430);
     this.view.resize(width, height);
   };

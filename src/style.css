@@ -45,11 +45,6 @@ html.force-landscape #app {
   position: fixed;
   top: 0;
   left: 100vw;
-  left: 100dvw;
-  width: 100vh;
-  width: 100dvh;
-  height: 100vw;
-  height: 100dvw;
   transform: rotate(90deg);
   transform-origin: top left;
 }
@@ -401,6 +396,14 @@ html.force-landscape #app {
   text-align: center;
 }
 
+.lobby-shell,
+.lobby-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 24rem);
+}
+
 .lobby-screen:not(.hidden),
 .results-screen:not(.hidden) {
   display: flex;
@@ -666,32 +669,20 @@ html.force-landscape #app {
 }
 
 @media (max-height: 430px) {
-  .lobby-screen,
   .results-screen {
     justify-content: flex-start;
     padding-top: 0.45rem;
     overflow: auto;
   }
 
-  .lobby-title {
-    margin: 0.15rem 0 0.4rem;
-    font-size: 1.7rem;
-  }
-
-  .lobby-players,
   .results-list {
     margin-top: 0.4rem;
     gap: 0.25rem;
   }
 
-  .lobby-row,
   .results-row {
     padding: 0.32rem 0.65rem;
     font-size: 0.95rem;
-  }
-
-  .lobby-actions {
-    margin-top: 0.5rem;
   }
 
   .menu-title {
@@ -780,23 +771,64 @@ html.force-landscape .menu-pills {
 }
 
 html.short-stage .lobby-screen,
+html.force-landscape .lobby-screen {
+  justify-content: center;
+  padding: 0.4rem 0.7rem;
+  overflow: hidden;
+}
+
 html.short-stage .results-screen,
-html.force-landscape .lobby-screen,
 html.force-landscape .results-screen {
   justify-content: flex-start;
   padding-top: 0.45rem;
   overflow: auto;
 }
 
+html.short-stage .lobby-shell,
+html.force-landscape .lobby-shell {
+  display: grid;
+  grid-template-columns: minmax(15.5rem, 1.05fr) minmax(15.5rem, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 52rem;
+  height: 100%;
+  gap: 0.45rem 0.9rem;
+}
+
+html.short-stage .lobby-main,
+html.force-landscape .lobby-main {
+  width: 100%;
+  min-width: 0;
+}
+
 html.short-stage .lobby-title,
 html.force-landscape .lobby-title {
-  margin: 0.15rem 0 0.4rem;
-  font-size: 1.7rem;
+  margin: 0.08rem 0 0.28rem;
+  font-size: 1.45rem;
+}
+
+html.short-stage .lobby-map,
+html.force-landscape .lobby-map {
+  margin: 0.2rem 0 0.2rem;
+  font-size: 0.78rem;
+}
+
+html.short-stage .lobby-maps,
+html.force-landscape .lobby-maps {
+  width: 100%;
+  margin: 0 0 0.2rem;
 }
 
 html.short-stage .lobby-players,
+html.force-landscape .lobby-players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  margin: 0;
+  gap: 0.28rem;
+}
+
 html.short-stage .results-list,
-html.force-landscape .lobby-players,
 html.force-landscape .results-list {
   margin-top: 0.4rem;
   gap: 0.25rem;
@@ -806,13 +838,31 @@ html.short-stage .lobby-row,
 html.short-stage .results-row,
 html.force-landscape .lobby-row,
 html.force-landscape .results-row {
-  padding: 0.32rem 0.65rem;
-  font-size: 0.95rem;
+  padding: 0.28rem 0.5rem;
+  font-size: 0.88rem;
 }
 
 html.short-stage .lobby-actions,
 html.force-landscape .lobby-actions {
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+html.short-stage .lobby-actions .menu-btn,
+html.short-stage .lobby-copy,
+html.force-landscape .lobby-actions .menu-btn,
+html.force-landscape .lobby-copy {
+  min-width: 7.4rem;
+  min-height: 2rem;
+  font-size: 0.88rem;
+}
+
+html.short-stage .lobby-status,
+html.force-landscape .lobby-status,
+html.short-stage .lobby-main .menu-status,
+html.force-landscape .lobby-main .menu-status {
+  margin-top: 0.15rem;
+  min-height: 0;
 }
 
 @media (max-width: 760px) {
